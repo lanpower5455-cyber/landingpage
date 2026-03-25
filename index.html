@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Belajar Firebase</title>
+</head>
+<body>
+
+    <h1>Status Firebase Saya:</h1>
+    <div id="status">Tengah tunggu arahan Google...</div>
+
+    <script type="module">
+        // 1. Import fungsi yang diperlukan dari Google
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+        // 2. TAMPAL KUNCI ANDA DI BAWAH INI
+        const firebaseConfig = {
+            apiKey: "AIzaSyCI98MDLrHuVnFvCWjARalOw01u5lTF0uY",
+            authDomain: "belajarfirebase-7657d.firebaseapp.com",
+            projectId: "belajarfirebase-7657d",
+            storageBucket: "belajarfirebase-7657d.firebasestorage.app",
+            messagingSenderId: "1095969537762",
+            appId: "1:1095969537762:web:9a0c0ad01e6f309540a8bb"
+        };
+
+        // 3. Mulakan Firebase
+        try {
+            const app = initializeApp(firebaseConfig);
+            document.getElementById('status').innerHTML = "✅ TAHNIAH! Anda sudah berjaya bersambung dengan Firebase!";
+            document.getElementById('status').style.color = "green";
+        } catch (e) {
+            document.getElementById('status').innerHTML = "❌ Alamak, ada error: " + e;
+            document.getElementById('status').style.color = "red";
+        }
+    </script>
+</body>
+</html>
