@@ -1,36 +1,171 @@
 <!DOCTYPE html>
-<html>
+<html lang="ms">
 <head>
-    <title>Belajar Firebase</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eastel - Jana Income & Internet 5G</title>
+  <style>
+    /* RESET & BASE */
+    body { margin: 0; font-family: 'Arial', sans-serif; background: #05070d; color: #fff; scroll-behavior: smooth; }
+    .container { width: 90%; max-width: 1200px; margin: auto; }
+    section { padding: 80px 0; }
+    .center { text-align: center; }
+
+    /* HERO */
+    .hero { background: linear-gradient(180deg, #0b132b, #05070d); text-align: center; padding: 120px 20px; position: relative; }
+    .hero h1 { font-size: 48px; margin-bottom: 20px; line-height: 1.2; text-shadow: 0 0 15px #00e676, 0 0 25px #00e676; }
+    .hero p { font-size: 20px; opacity: 0.9; margin-bottom: 40px; }
+
+    /* BUTTONS CTA */
+    .btn { display: inline-block; padding: 15px 40px; border-radius: 50px; font-weight: bold; text-decoration: none; margin: 10px; transition: 0.4s; box-shadow: 0 0 10px #00e676, 0 0 20px #00e676; }
+    .green { background: linear-gradient(45deg, #00c853, #00e676); color: #fff; }
+    .green:hover { background: linear-gradient(45deg, #00e676, #00ff88); box-shadow: 0 0 20px #00e676, 0 0 40px #00ff88; transform: scale(1.05); }
+    .whatsapp { background: linear-gradient(45deg, #25D366, #1ebe5d); color: #fff; }
+    .whatsapp:hover { background: linear-gradient(45deg, #1ebe5d, #25ff88); box-shadow: 0 0 20px #25ff88; transform: scale(1.05); }
+    .daftar { background: linear-gradient(45deg, #ff5722, #ff9800); color: #fff; }
+    .daftar:hover { background: linear-gradient(45deg, #ff9800, #ffc107); box-shadow: 0 0 20px #ff9800, 0 0 40px #ffc107; transform: scale(1.05); }
+    .nie { background: linear-gradient(45deg, #2196F3, #03A9F4); color: #fff; }
+    .nie:hover { background: linear-gradient(45deg, #03A9F4, #0D47A1); box-shadow: 0 0 20px #03A9F4, 0 0 40px #0D47A1; transform: scale(1.05); }
+
+    /* GRID CARDS */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 40px; }
+    .card { background: #0f172a; padding: 30px; border-radius: 15px; transition: 0.6s ease-out; opacity: 0; transform: translateY(30px); }
+    .card.show { opacity: 1; transform: translateY(0); }
+    .card h3 { margin-bottom: 15px; color: #00e676; }
+    .card p { opacity: 0.9; line-height: 1.5; }
+
+    /* PLAN CARDS NEON */
+    .plan { background: #111827; padding: 25px; border-radius: 15px; text-align: center; transition: 0.3s; color: #fff; box-shadow: 0 0 10px #00e676, 0 0 20px #00e676; opacity: 0; transform: translateY(30px); }
+    .plan.show { opacity: 1; transform: translateY(0); }
+    .plan:hover { transform: scale(1.05); box-shadow: 0 0 20px #00e676, 0 0 40px #00ff88, 0 0 60px #00ff88 inset; }
+    .plan h3 { margin-bottom: 10px; color: #00ff88; text-shadow: 0 0 10px #00ff88; }
+    .plan p { margin: 5px 0; }
+    .highlight { color: #00e676; font-weight: bold; font-size: 20px; text-shadow: 0 0 10px #00e676; }
+
+    /* ALERT & FOMO */
+    .alert { background: #ff3d0020; padding: 15px; border-left: 4px solid #ff3d00; margin: 20px 0; font-weight: bold; }
+    .timer { font-size: 28px; color: #ff3d00; font-weight: bold; text-shadow: 0 0 10px #ff3d00; margin-top: 10px; animation: pulse 1s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+    /* FAQ */
+    .faq { background: #111827; padding: 30px; margin-top: 30px; border-radius: 10px; opacity: 0; transform: translateY(30px); transition: 0.7s; }
+    .faq.show { opacity: 1; transform: translateY(0); }
+    .faq h2 { color: #00e676; margin-bottom: 20px; }
+    .faq ul { list-style-type: none; padding: 0; }
+    .faq li { margin: 15px 0; opacity: 0.85; }
+
+    /* TENTANG EASTEL */
+    .about { background: #0b132b; padding: 50px 20px; border-radius: 15px; margin-top: 50px; opacity: 0; transform: translateY(30px); transition: 0.7s; }
+    .about.show { opacity: 1; transform: translateY(0); }
+    .about h2 { color: #00e676; margin-bottom: 20px; }
+    .about p { line-height: 1.6; opacity: 0.9; }
+
+    /* STICKY WHATSAPP */
+    .sticky-wa { position: fixed; bottom: 25px; right: 25px; background: linear-gradient(45deg, #25D366, #00ff88); color: #fff; padding: 18px 25px; border-radius: 50px; font-weight: bold; text-decoration: none; box-shadow: 0 0 15px #25D366, 0 0 30px #00ff88; z-index: 1000; transition: 0.3s; animation: pulsewa 2s infinite; }
+    .sticky-wa:hover { transform: scale(1.05); }
+    @keyframes pulsewa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  </style>
 </head>
 <body>
 
-    <h1>Status Firebase Saya:</h1>
-    <div id="status">Tengah tunggu arahan Google...</div>
+<!-- HERO -->
+<section class="hero fade">
+  <div class="container">
+    <h1>Jana Income Dengan Simkad 5G Eastel</h1>
+    <p>Mulakan jadi agen dengan modal serendah RM10 & nikmati internet pantas sambil jana pendapatan tambahan</p>
+    <a href="https://ageneastel.com/lanpower?buka=daftar" class="btn daftar">Daftar Sekarang</a>
+    <a href="https://wa.link/lnoz42" class="btn whatsapp">Tanya Dulu</a>
+    <a href="https://WebReplika.com/beonbiz" class="btn nie">Eastel</a>
+  </div>
+</section>
 
-    <script type="module">
-        // 1. Import fungsi yang diperlukan dari Google
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+<!-- TENTANG EASTEL -->
+<section class="about fade">
+  <div class="container">
+    <h2>Tentang Eastel</h2>
+    <p>Eastel adalah penyedia simkad 5G terkemuka di Malaysia yang menawarkan internet berkelajuan tinggi dan pelan mudah alih yang fleksibel. Sesuai untuk individu yang ingin menjana pendapatan tambahan sebagai agen sambilan. Dengan modal serendah RM10, anda boleh mula mempromosikan pelan Eastel dan menikmati insentif hingga 24% serta pendapatan berterusan dari jaringan anda.</p>
+    <p>Eastel terkenal dengan liputan 5G yang luas, pakej data besar, hotspot berkualiti tinggi, dan sokongan pelanggan 24/7. Sesuai untuk semua peringkat umur dan pengalaman.</p>
+  </div>
+</section>
 
-        // 2. TAMPAL KUNCI ANDA DI BAWAH INI
-        const firebaseConfig = {
-            apiKey: "AIzaSyCI98MDLrHuVnFvCWjARalOw01u5lTF0uY",
-            authDomain: "belajarfirebase-7657d.firebaseapp.com",
-            projectId: "belajarfirebase-7657d",
-            storageBucket: "belajarfirebase-7657d.firebasestorage.app",
-            messagingSenderId: "1095969537762",
-            appId: "1:1095969537762:web:9a0c0ad01e6f309540a8bb"
-        };
+<!-- BENEFIT -->
+<section class="fade">
+  <div class="container">
+    <h2 class="center">Kenapa Pilih Jadi Agen Eastel?</h2>
+    <div class="grid">
+      <div class="card show"><h3>✅ SIM Kad 5G Terkini</h3><p>Ready untuk guna sendiri & mula jana income.</p></div>
+      <div class="card show"><h3>✅ Modal Serendah RM10</h3><p>Tak perlu pengalaman, semua boleh mula.</p></div>
+      <div class="card show"><h3>✅ Pasaran Telco Panas</h3><p>Permintaan tinggi, peluang part-time mudah.</p></div>
+      <div class="card show"><h3>✅ Jana Income Bulanan</h3><p>Bina network & dapat income berterusan.</p></div>
+      <div class="card show"><h3>✅ Fleksibel</h3><p>Kerja bila-bila, sesuai untuk sambilan.</p></div>
+      <div class="card show"><h3>🔥 Slot Terhad</h3><p>Daftar awal untuk lock posisi terbaik.</p></div>
+    </div>
+  </div>
+</section>
 
-        // 3. Mulakan Firebase
-        try {
-            const app = initializeApp(firebaseConfig);
-            document.getElementById('status').innerHTML = "✅ TAHNIAH! Anda sudah berjaya bersambung dengan Firebase!";
-            document.getElementById('status').style.color = "green";
-        } catch (e) {
-            document.getElementById('status').innerHTML = "❌ Alamak, ada error: " + e;
-            document.getElementById('status').style.color = "red";
-        }
-    </script>
+<!-- FOMO / URGENCY -->
+<section class="center fade">
+  <div class="container">
+    <div class="alert">⚠ Peluang rare & terhad! Lock posisi awal anda sekarang!</div>
+    <div class="timer" id="timer">00:10:00</div>
+  </div>
+</section>
+
+<!-- PLAN SECTION -->
+<section id="join" class="fade">
+  <div class="container">
+    <h2 class="center">Pelan Mudah Alih Popular</h2>
+    <div class="grid">
+      <div class="plan"><h3>EZ15</h3><p>30GB • 15 Hari • Unlimited Call</p><p class="highlight">RM15</p></div>
+      <div class="plan"><h3>EZ35</h3><p>200GB • Hotspot 100GB • Unlimited Call</p><p class="highlight">RM35</p></div>
+      <div class="plan"><h3>EZ50</h3><p>500GB • Roaming 3GB • Unlimited Call</p><p class="highlight">RM50</p></div>
+      <div class="plan"><h3>EZ68</h3><p>700GB • Roaming 5GB • Unlimited Call</p><p class="highlight">RM68</p></div>
+      <div class="plan"><h3>EZ98</h3><p>999GB • Roaming 10GB • Unlimited Call</p><p class="highlight">RM98</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq fade">
+  <div class="container">
+    <h2 class="center">Soalan Lazim (FAQ)</h2>
+    <ul>
+      <li>🔹 <strong>Berapa banyak saya boleh dapat jika saya jadi agen?</strong><br> Anda boleh dapatkan insentif sehingga 24% dan pendapatan berterusan dari jaringan yang anda bina.</li>
+      <li>🔹 <strong>Adakah saya perlu pengalaman untuk jadi agen?</strong><br>Tidak, anda hanya perlu minat dan komitmen. Sistem kami mudah diikuti dan disokong oleh latihan online.</li>
+      <li>🔹 <strong>Bagaimana saya boleh mula?</strong><br>Klik “Daftar Sekarang” atau hubungi kami di WhatsApp untuk pendaftaran segera.</li>
+      <li>🔹 <strong>Bolehkah saya bekerja secara sambilan?</strong><br>Ya, fleksibel sepenuhnya. Anda boleh jana income mengikut masa dan kemampuan anda.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Sticky WhatsApp Button -->
+<a href="https://wa.link/lnoz42" class="sticky-wa">Hubungi Kami</a>
+
+<!-- JS Vanilla untuk Fade & Timer -->
+<script>
+  // Fade-in scroll effect
+  const faders = document.querySelectorAll('.fade, .plan');
+  const appearOptions = { threshold: 0.1 };
+  const appearOnScroll = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    });
+  }, appearOptions);
+  faders.forEach(fader => appearOnScroll.observe(fader));
+
+  // Countdown Timer
+  let timerElement = document.getElementById('timer');
+  let time = 10 * 60; // 10 minutes in seconds
+  setInterval(() => {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+    timerElement.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+    time--;
+    if(time < 0) time = 0;
+  }, 1000);
+</script>
+
 </body>
 </html>
